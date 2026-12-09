@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edge Type · Minz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Archivo:wght@400;500;700;900&family=Instrument+Sans:wght@400;500;700&family=Instrument+Serif&family=DM+Serif+Display&family=Space+Mono:wght@400;700&family=Bebas+Neue&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* 品牌色：跟 Pattern Tool 同一套（米白 shell、深藏青 ink、寶藍點綴） */
+  --bg: #ffffff;
+  --panel: #f9f5f2;
+  --border: #e5ddd2;
+  --text: #0a1a2b;
+  --muted: #5f6b78;
+  --accent: #1b52dd;
+  --accent-soft: #e7eefc;
+  --stage: #ece6de;
+  --danger: #d6412b;
+}
+
+body {
+  background: var(--panel);
+  color: var(--text);
+  font-family: 'Bricolage Grotesque', 'Noto Sans TC', 'PingFang TC', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ─── PANELS ─── */
+.panel {
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+#left-panel { width: 236px; min-width: 236px; border-right: 1px solid var(--border); }
+#right-panel { width: 290px; min-width: 290px; border-left: 1px solid var(--border); }
+
+.panel-header { padding: 18px 16px 12px; border-bottom: 1px solid var(--border); }
+.panel-header .brand { display: inline-flex; color: var(--text); margin-bottom: 14px; transition: color .15s; }
+.panel-header .brand:hover { color: var(--accent); }
+.panel-header .brand svg { height: 26px; width: auto; fill: currentColor; display: block; }
+.panel-header h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+.panel-header h1 span { color: var(--accent); }
+.panel-header p { font-size: 11px; color: var(--muted); margin-top: 3px; letter-spacing: .05em; }
+
+.section { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.section-label {
+  font-size: 11px; font-weight: 700; letter-spacing: .06em; margin-bottom: 10px;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.section-label small { font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.hint { font-size: 10.5px; color: var(--muted); line-height: 1.6; margin-top: 8px; }
+.hint b { color: var(--text); font-weight: 600; }
+
+/* ─── CONTROLS ─── */
+.btn {
+  font-family: inherit; font-size: 12px; font-weight: 500;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  border-radius: 8px; padding: 8px 10px; cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: #1645bd; color: #fff; }
+.btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+.btn-row { display: flex; gap: 6px; }
+.btn-row .btn { flex: 1; }
+.btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.btn-grid .btn { padding: 7px 4px; font-size: 11px; }
+
+.field { margin-top: 10px; }
+.field:first-child { margin-top: 0; }
+.field-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+.field-head output { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 11px; color: var(--muted); }
+
+input[type=range] { width: 100%; accent-color: var(--accent); height: 18px; }
+input[type=color] {
+  -webkit-appearance: none; appearance: none; width: 40px; height: 24px;
+  border: 1px solid var(--border); border-radius: 6px; background: none; cursor: pointer; padding: 2px;
+}
+input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type=color]::-webkit-color-swatch { border: none; border-radius: 4px; }
+input[type=number], select, textarea {
+  font-family: inherit; font-size: 12px; color: var(--text);
+  border: 1px solid var(--border); background: var(--bg); border-radius: 6px; padding: 6px 8px;
+  outline: none; transition: border-color .15s;
+}
+input[type=number]:focus, select:focus, textarea:focus { border-color: var(--accent); }
+select { width: 100%; cursor: pointer; }
+textarea { width: 100%; resize: vertical; min-height: 54px; line-height: 1.4; user-select: text; font-family: 'Noto Sans TC', 'Bricolage Grotesque', sans-serif; }
+.size-inputs { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 11px; color: var(--muted); }
+.size-inputs input { width: 58px; }
+.size-inputs .btn { white-space: nowrap; }
+
+.seg { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--bg); }
+.seg button {
+  flex: 1; font-family: inherit; font-size: 11px; border: none; background: none; color: var(--muted);
+  padding: 6px 4px; cursor: pointer; transition: background .15s, color .15s;
+}
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+/* ─── STAGE ─── */
+#stage {
+  flex: 1; position: relative; background: var(--stage); overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background-image: radial-gradient(circle, #d9d0c4 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+#canvas { box-shadow: 0 1px 2px rgba(10,26,43,.08), 0 12px 40px rgba(10,26,43,.12); display: block; }
+#mode-badge {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  background: var(--text); color: #fff; font-size: 11.5px; padding: 7px 14px; border-radius: 999px;
+  opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap; letter-spacing: .02em;
+}
+#mode-badge.show { opacity: 1; }
+#stage-foot {
+  position: absolute; bottom: 12px; left: 0; right: 0; text-align: center;
+  font-size: 10.5px; color: var(--muted); pointer-events: none; letter-spacing: .03em;
+}
+
+/* ─── TEXT LIST ─── */
+#text-list { display: flex; flex-direction: column; gap: 6px; }
+.t-card {
+  border: 1px solid var(--border); border-radius: 10px; background: var(--bg);
+  transition: border-color .15s, box-shadow .15s;
+}
+.t-card.sel { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.t-head {
+  display: flex; align-items: center; gap: 8px; padding: 9px 10px; cursor: pointer; font-size: 12px;
+}
+.t-head .tag {
+  font-size: 9.5px; font-weight: 700; letter-spacing: .06em; padding: 2px 6px; border-radius: 4px;
+  background: var(--panel); color: var(--muted); flex-shrink: 0;
+}
+.t-card.sel .t-head .tag { background: var(--accent); color: #fff; }
+.t-head .name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.t-head .del { border: none; background: none; color: var(--muted); font-size: 15px; cursor: pointer; line-height: 1; padding: 0 2px; }
+.t-head .del:hover { color: var(--danger); }
+.t-body { padding: 0 10px 12px; display: none; }
+.t-card.sel .t-body { display: block; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+#save-status { font-size: 10.5px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<!-- ─── LEFT ─── -->
+<aside class="panel" id="left-panel">
+  <div class="panel-header">
+    <a class="brand" href="https://itsminz.com" target="_blank" rel="noopener" title="itsminz.com"><svg viewBox="0 0 126.49 45.08" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minz"><g><path d="M56.11,31.88s.24-.15.15-.46c-.08-.27-.42-.19-.53-.23-.12-.04-.53-.29-.61-.3-.18-.04-.43.04-.61,0-.08-.02-.43-.27-.53-.38l-.3-.91c.07-.19.33-.05.46,0,.26.1.53.42.69.38.14-.22.41-.49.53-.69.04-.07.11-.39.15-.46.2-.31.61-.37.46-.91-.02-.07-.23-.2-.3-.3-.43-.63-.6-.7-1.14-1.14-.62-.5-.51-.87-.84-1.45-.1-.17-.83-.85-.23-.84l1.07.91,1.45-1.6c.14-.49-.17-.53-.3-.76-.04-.07.03-.2,0-.23-.03-.03-.16.04-.23,0-.21-.12-.53-.57-.76-.76-.85-.71-2.49-2.15-3.51-2.44-.16-.05-.43-.55-.71-.88-.07-.07-.14-.13-.2-.2-.03-.02-.05-.05-.08-.06h.02c-.08-.1-.16-.19-.24-.27-.21-.23-.38-.48-.54-.74-.32-.52-.59-1.08-1-1.53-.15-.18-.27-.37-.37-.58-.02,0-.05,0-.07,0-.21-.19-.39-.43-.61-.61-.7-.58-1.55-1.08-2.29-1.52-1.04-.62-2.5-.97-3.66-1.22-.58-.13-1.4-.24-1.98-.3-2.04-.21-3.72-.19-5.79-.3-1.13-.07-2.55-.52-3.66-.15h-.15c-.86-.68-1.89-.04-2.9-.15-1.41-.15-2.76,0-4.12-.15-.89-.09-1.91.07-2.82,0v.3c-1.84-.4-3.84-.04-5.56.3-.68.14-1.33.27-1.98.46-.11.03-.35.43-.46.46-1.1.3-2.3.64-3.2,1.37-.43.35-.71.91-1.3.91l-.28.56c-.03.14-.08.28-.14.42-.13.32-.33.59-.58.81,0,0,0,0,0,.01-.08.34-.15.68-.24,1.01-.08.47-.26.89-.56,1.27,0,0-.01.01-.02.02-.06.17-.23.25-.31.39-.21.38-.39.92-.46,1.37-.2.07-.76.66-.84.69-.1.03-.21-.03-.3,0-.06.02-.09.13-.15.15-.62.18-1.41.13-2.06.3.08.47-.42.44-.69.61-.32.2-.39.62-.69.84.09.42-.14.7-.15,1.07.42.35.22.84.3,1.22.01.06.27.37.3.46.03.08-.03.2,0,.23.03.03.16-.04.23,0,.21.12.61.72.76.76.45.13.79.42.91.46.09.03.21-.03.3,0,.22.06.32.66.53.84v.15c-.02.06-.14.09-.15.15-.17.76.22,1.35.69,1.91.27-.02.4.3.61.46.44.32,1.21.9,1.68.61.34.36.96.21,1.37.3.65.14.76.14,1.52,0,.43-.08.63.13.76.15.55.08.77-.11,1.37,0,.24.04.53-.02.79,0,.09-.02.17-.06.26-.07.34-.11.68-.13,1.04-.06.4.07.79.14,1.19.15-.23,0-.46-.01-.69-.02.46.01.92.02,1.38.05.12,0,.23.01.35.03.04,0,.07,0,.11.01.01,0,.03,0,.04,0l.88.06c.1,0,.86.17.91.15,1.19-.33,2.54-.02,3.81-.15.94-.1,1.87,0,2.9-.15.66-.1,1.24-.03,1.98-.15.21-.03.47.02.69,0,0,0,2.17-.17,4.16,0,.12,0,.23.01.34,0,.72-.11,1.51-.26,2.13-.15,1.22.2,2.61-.37,3.81-.15.42.07.7.1,1.22,0,.06-.01.26-.27.53-.15l-.15.69c-.53.94-1.08,1.88-1.68,2.74-.35.51-.6.78-.91,1.37-.12.23-.44.27-.3.76.22.14.49.41.69.53.07.04.39.11.46.15.26.17.37.57.76.46.12-.03.11-.29.3,0l1.37-1.22,1.6-.91-.76,2.21-.3.76.15,1.3c.25-.08.29.12.38.15.39.14.82.21,1.22.3.06.01.09.14.15.15.61.14.98-.49,1.14-.99.03-.1-.05-.36.23-.23.13.06.29.38.38.53.7,1.16,1.83,2.21,2.29,3.58h.3l.3,1.68c.54.09.92-.22,1.45-.15l1.14-.53.15-.91c-.23-.18-.21-.67-.3-.91-.19-.48-.67-1.18-.76-1.68-.05-.25-.04-.71.23-.84.35-.16.14.46.38.53.18.7.75,1.25,1.07,1.83.04.07-.03.2,0,.23s.16-.04.23,0c.15.08.3.35.46.46l1.98-1.22c.08-.04.2.03.3,0,.43-.12.08-.68.08-.99-.5-.77-.98-1.3-1.22-2.13-.04-.13-.41-.24-.3-.53.25-.06.3.15.53.15.24,0,.28-.2.46-.15.39.55,1.05.34,1.52.76l1.3-1.91c0-.08-.92-.86-1.07-1.07-.3-.43-.61-.51-.91-.91-.1-.13-.21-.15-.15-.38l.99-.3c.52-.52.87-.32,1.37-.46.13-.04.25-.42.53-.3-.02-.22.03-.48,0-.69-.04-.23-.07-.69,0-1.07ZM40.71,26.09c-.09.34-.23.65-.3.91-.09.33.09.54-.38.84-.03.02-.11-.02-.15,0-.1.06-.41.29-.46.3-.22.05-.53-.04-.76,0-.51.08-.95.1-1.52.15-3.98.33-7.61.49-11.28.3l-.46.15c-.19-.27-.7-.58-.84-.84-.04-.07.03-.2,0-.23s-.16.04-.23,0c-.18-.1-.49-.58-.61-.61-.16-.05-.43.04-.61,0-.06-.01-.1-.21-.3-.15-.06.02-.09.14-.15.15-.21.05-.49.03-.61-.15-.24.12-.42.32-.61.46-.04.03-.12-.02-.15,0-.22.17-.71.86-.84,1.14-.04.08.03.2,0,.3-.09.32-1.11.26-1.45.23-.81-.08-.85-.09-1.68,0-.63.07-2.17-.34-2.29-.3-1.84.51-4-.2-5.95.15-.51.09-1.11-.25-1.52-.3-.29-.04-.64.05-.91,0-.06-.01-.14-.24-.38-.15.08-.24-.14-.32-.15-.38-.06-.32.06-.75,0-1.07-.05-.25-.54-1.21-.91-1.14-.02-.12.03-.28,0-.38-.13-.45-1.48-1-1.83-1.37.12-.18.49-.03.69-.08.06-.01.09-.13.15-.15.67-.27,1.25-.65,1.83-.91.31-.14,1.12-.72,1.3-.99.03-.04.28-.54.3-.61.03-.08.15-.43.15-.46.06-.32-.11-1.01.38-1.14.38-.1,1.33.03,1.83,0,1.17-.07,2.04-.06,3.2,0,6.52.35,12.86.14,19.21.46.06-.02.09-.14.15-.15.51-.11,1.35.08,1.91,0l-.46.84c-.09,1.47-.81,2.61-1.37,3.96-.05.11.03.34-.15.53.03.03.16-.04.23,0,.57.32.68.66.99,1.14.21.32.49.14.69.38.24-.11.43-.33.61-.46.48-.32,1.44-.73,1.75-1.3.04-.07-.03-.2,0-.23.03-.03.15.03.23,0,.09-.04.49-.35.53-.3-.04.31.05.7,0,.99,0,.04-.24.15-.15.46.31.16.56.5.84.69.03.02.11-.02.15,0,.38.23.76.53,1.22.46l1.45-1.83c.16.39-.27.56-.3.69ZM47.42,24.72c-.01.06-.14.09-.15.15-.05.22-.11.43-.15.61-.06.25.11.49-.23.69l-1.52.46h-.84c-.08-.24.14-.32.15-.38.11-.64-.07-1.29-.15-1.83-.03-.21.02-.47,0-.69.23.09.54-.27.69-.3.42-.09,1.07.06,1.52,0,.43.44.81.61.69,1.3Z"/><path d="M16.47,21.29c.08.25-.14.31-.15.38-.04.15-.15.58-.15.61,0,.05.14.09.15.15.03.16-.02.36,0,.53h-.3c.06.29-.2.41-.38.61l-1.07.3-1.14-.53c.11-.24-.14-.41-.15-.46-.06-.36.14-.83-.15-1.07l1.14-1.14c.33.04.77-.06,1.07,0,.21.04.67.51.91.61.08.03.2-.03.23,0Z"/><path d="M72.33,26.42c.07.07-.01,1.09.07,1.33.02.05.19.25.31.55.32.85.85,2.62,1.02,3.6.05.28,0,.62.04.91.43,0,.9-.09,1.33-.07.05,0,.09.13.15.13,1.17.12,2.49.03,3.66.1.29.02.61-.05.91-.04.1-.25-.16-.44-.16-.48-.13-.66-.02-1.11-.23-1.81-.15-.51-.47-1.4-.38-1.95.02-.13.34-.43.25-.64.28.08.37-.11.48-.16.09-.04.36-.12.41-.16.27-.2.51-.8.9-.25.25.35.41.33.59.67.06.12.29.47.31.55.04.16-.01.39.03.56.04.19.25.43.18.83-.12.68.32,2.01.56,2.78.55,1.83.96,3.65,1.4,5.55.01.05.14.08.15.13.08.46,0,1,.07,1.47l-.55.17-.11.71-1.07-.37-.9.18c-.03-.16.01-.35-.02-.49-.24-.96-.49-1.92-.7-2.91-.05-.25,0-.38-.02-.42-.06-.17-.25-.51-.31-.69-.04-.11,0-.43-.23-.48-.38-.08-1.1.13-1.54.08-.29-.04-.29-.2-.71-.11-.99.21-1.95-.05-2.82-.14-.19-.02-.43.04-.63.03l.32.9c.14.96.29,1.89.56,2.78.02.07.25.21.16.48l-2.15.67c-.11-.25-.48-.24-.5-.26-.03-.02.03-.15-.01-.21-.08-.13-.39-.36-.45-.54-.12-.36-.24-.77-.34-1.11-.21-.71-.21-1.57-.39-2.23-.03-.12-.42-.56-.45-.68-.26-.98-.46-1.96-.7-2.91-.33-1.3-.55-2.76-1.04-4.02-.02-.06-.13-.08-.15-.13-.06-.18.08-.44-.17-.55l.37-1,.41-.23-.03-.56,1.05-.05c.32.24.67.57,1.08.51Z"/><path d="M123.58,30.08l.84-.04c.02.11-.01.26.02.35.13.4.35.84.48,1.24.43,1.31.63,2.31,1.02,3.6.02.06.14.08.15.13.19.85.1,1.51.26,2.38.12.66.22.63.07,1.4-.11.57-.09,1.12-.2,1.7-.08.39-.16.95-.36,1.28-.12.2-.8.94-1,1.1-.09.08-.42.23-.55.31-.09.05-.34.28-.41.3-.12.04-.29-.01-.42.02-.05.01-.08.14-.13.15-.28.05-1.13.1-1.4.07-.04,0-.16-.22-.43-.12-.06.02-.08.14-.13.15-.29.07-.67,0-.98.05l-1.12-1.28v-.14c.28-.41.88-.71.78-1.23h.28s.19-.44.19-.44c.23.01.48-.06.7-.03.25.03.71.04.99.09.06,0,.11.19.29.13.06-.02.08-.13.13-.15.14-.04.34,0,.49-.02l.38-.93c.04-.97.16-2.21-.02-3.23,0-.05-.13-.08-.15-.13-.08-.33-.09-.79-.19-1.11-.02-.06-.31-.46-.37-.47l-.35.02v.28c-.24.09-.79.3-1.02.47-.12.09-.32.41-.4.44-.12.04-.85.07-.98.05-.09-.02-.2-.31-.42.02-.17-.13-.37-.17-.57-.25-.4-.16-.94-.38-1.3-.64-.21-.15-.82-.68-.96-.87-.02-.03-.3-.52-.31-.55-.07-.27.02-.69-.05-.98-.01-.06-.31-.51-.31-.55,0-.05.13-.09.13-.15.03-.29-.1-.73-.05-.98.02-.08.25-.21.27-.29.29-1.21,1.01-1.99,2.13-2.42v-.28s.88-.32.88-.32l1.48.07v-.28c.25-.12.41.1.48.12.12.02.3-.05.42-.02.16.04,1.24.79,1.38.99.02.03-.02.1,0,.14.2.31.38.48.32.9ZM120.46,30.93c-.05.01-.08.13-.13.15-.08.03-.19-.02-.28.01-.04.01-.49.46-.67.59-.34.24-.34.83-.29,1.21l.95.73c.12.03.54-.26.61-.38.22-.38.68-.83.79-1.16.04-.12-.09-.31.12-.43-.31-.11-.29-.7-.53-.75-.1-.02-.45,0-.56.03Z"/><path d="M101.2,29.65s-.03.15.01.21c.44.7,1.76,1.39,1.67,2.52h.28c.28,1.11,1.08,2.38,1.3,3.5.05.26,0,.58.04.84.06.28.97,1.83,1.23,2.19.1.14.32.26.44.4,0,.4-.37.61-.52.87-.14.23-.24.63-.38.86-.04.08-.14.14-.2.22l-.85-.1c-.19-.15-1.04-.9-1.17-.93-.18-.04-.49.06-.7.03-.05,0-.09-.13-.15-.13-1-.12-1.86-.09-2.84-.56-.28-.14-.41-.3-.51-.47-.13-.21-.34-.22-.57-.18.05-.23-.09-.24-.16-.34-.33-.52-.22-.54-.34-1.11-.01-.05-.13-.08-.15-.13-.1-.35.11-.54.11-.57,0-.17-.25-.65-.19-1.11.03-.26.24-.31.11-.71-.05-.14.24-1.08.36-1.28.22-.37.79-.59.65-1.09l.48-.16.33-.44-1.69-.06-.02-.42-.69.17c.03-.27-.18-.45-.44-.4l-.05-1.05c.13-.27.32-.18.48-.23.21-.07.28-.72.52-.87.26.1.51-.16.55-.17.25-.05,1.18-.11,1.4-.07.05,0,.72.31.86.38.1.05.19.22.29.27.11.06.48.1.5.12ZM101.03,34.86c-.9-.06-.43,1.02-.48,1.64l.38.61.78.1c.1-.25-.15-.43-.16-.48-.09-.37-.1-.9-.2-1.25-.03-.11-.37-.39-.31-.62Z"/><path d="M111.5,30.11v.28s.15-.04.22-.01c.24.09,1.16.63,1.24.85.04.12-.02.3.02.42.03.08.84.94,1.05,1.35.41.8.72,1.78.97,2.62.1.33.11.66.19.97,0,.04.23.13.16.41-.16.11-.48.62-.6.66-.25.08-.53,0-.47.44-.27.11-.41-.09-.5-.12-.09-.02-.2.04-.28.01-.06-.02-.09-.11-.15-.13-.11-.04-.23,0-.36-.19-.21-.3-.08-.48-.59-.67-.02-.33-.23-.69-.33-.97-.22-.63-.56-1.93-.96-2.48-.16-.22-1.01-.93-1.24-.85-.34.24-.74.42-.59.94.02.05.13.08.15.13.24.81.29,1.72.82,2.49l.05,1.05-1.03.47-.53.59c-.19-.29-.36-.2-.57-.25-.03,0-.5-.43-.51-.47-.03-.09.02-.21-.01-.28-.12-.23-.56-.78-.61-.95-.04-.16.01-.39-.03-.56-.17-.7-.58-1.64-.82-2.35-.09-.26-.29-.59-.31-.69-.04-.16.01-.39-.03-.56-.02-.07-.23-.2-.17-.55l.25-.64c.49.03.77-.07.67-.59.38.02.83-.09,1.19-.06.04,0,.25.24.5.12v-.28c.36-.16.62-.24,1.02-.33.05-.01.09-.14.13-.15s.09.13.15.13c.34.04.79-.1,1.12-.05.15.02.56.29.78.24Z"/><path d="M93.37,31.25l.35-.02.38.61c-.09,1.14.32,2.7.18,3.78-.04.29-.5.82-.09,1.13v.14c-.32.25-.3.54-.37.86-.01.05-.55.77-.59.8-.03.02-.1-.02-.14,0-.14.09-.51.44-.54.45-.09.03-.21-.02-.28.01-.09.04-.36.29-.41.3-.19.05-1.35.11-1.54.08-.05,0-.09-.12-.15-.13-.56-.17-1.59-.54-1.94-.96-.18-.22-.84-.99-.9-1.22-.04-.16.02-.41-.03-.56-.06-.19-.31-.41-.47-.96-.1-.35-.42-.97-.48-1.24-.07-.33,0-.77-.05-1.12l.68-.38.11-.71c.16.01.35-.05.49-.02.05,0,.09.13.15.13.3.04.55-.15.78.17.04.06.12.34.16.41.4.66.73,1.36.94,2.06.05.16-.02.4.03.56.01.05.13.08.15.13.03.08-.02.19.01.28.06.18.84.65,1.09.72l.47-.51c.06-.27.06-.58.1-.85,0-.05.13-.09.13-.15.04-.37-.02-1.46-.09-1.82-.01-.05-.13-.08-.15-.13-.07-.27-.02-.61-.32-.83l.38-.79.49-.02.81-.74c.25.22.69.04.66.53Z"/><path d="M72.86,15.17l.56-1,.5-1.42.28-.04c-.05-.55.23-1.24.56-1.5.29-.23.77-2.4,1.08-2.85l.28-.04c.02-.55.83-1.27,1.02-1.78.06-.16-.1-.19.3-.4.11-.06.29-.15.4-.2.13-.06.31.03.4-.2l.77.45.33-.19c-.06.28.3.33.35.45.05.11.01.3.06.42.02.05.14.07.16.12.06.18.31,1.03.3,1.09-.08.53-.18,1.42,0,1.98.26.81.12,2.5.23,3.51.13,1.28.55,2.7.42,3.91-.05.49-.11.71.02,1.13.11.34.04,1.47-.02,1.85,0,.07-.2.22-.08.44l-.44.42-1.14.45-.24-.67c-.16.04-.68-.11-.74-.25-.09-.2-.12-.51-.38-.65.21-.17.04-.37.06-.58.13-1.62.11-3.56-.05-5.24-.07-.72-.23-1.43-.31-2.15l-.49.57c-.41,1.12-.83,2.36-1.34,3.45-.11.23-.7.82-.71.95-.02.16.1.4.08.56-.01.12-.83,1.83-.97,2.12-.13.27-.41.55-.51.85-.38,0-.89.21-1.25.18-.05,0-.41-.21-.46-.22-.18-.01-.43.09-.62.09-.08-.41-.31-.69-.31-1.16,0-.36.01-.67,0-.99-.29-.28-.46-.72-.58-1.05-.39-1.1-.45-2.3-.76-3.29-.25-.8-.81-1.89-.8-2.58,0-.4-.19-.53-.24-.67-.4-1.19-.76-2.39-1.22-3.51-.02-.05-.14-.07-.16-.12-.1-.29.08-.9-.39-.72v.92c-.39,1.11-.57,2.4-.77,3.51-.27,1.52-.72,3.05-.88,4.66-.06.56-.06,1.18-.18,1.73-.12.58-.36,1.02-.47,1.63-.15.85-.3,1.69-.33,2.6,0,.06-.2.15-.09.37-.15.04-.34.02-.49.07-.05.02-.07.15-.12.16s-.1-.12-.16-.12c-.18,0-.38.09-.56.08-.05,0-.27-.21-.51-.07-.06-.19-.02-.47-.09-.62-.04-.09-.44-.26-.48-.36-.07-.15-.16-.9-.16-1.11-.02-.83.25-2.49.51-3.33.28-.92.13-2.04.71-2.94.12-2.01.7-3.89,1-5.81.24-1.53.29-2.95.63-4.48.22-1,.23-1.94.43-2.9.02-.09.2-.15.09-.37.25-.14.51.11.65.05.05-.02.07-.14.12-.16.52-.2,1.09.13,1.39-.2l.87.65c.04.07,0,.2.04.28.4.8.75,1.69,1.08,2.54,1.36,3.48,2.39,7.17,3.42,10.84l.41.86Z"/><path d="M102.95,20.31c.16,0,.34-.08.49-.07.63.03,1.38.22,2.02.27.59.05.63.1,1.17.26.08.02.18-.05.28-.04.24.03.33.5.32.73-.01.34-.17.94-.24,1.31-.02.12.09.42-.14.52-.14.06-1.06.19-1.25.18-.05,0-.1-.11-.16-.12-.55-.06-1.05-.11-1.59-.2-.63-.1-1.7-.47-2.16-.25-.38.18-1.38-.38-1.77-.45-.09-.02-.23.05-.35.05l-.77-1.38c.23-.19,0-.48.04-.71,0-.04.34-.47.42-.56.38-.42,1.15-1.15,1.62-1.51.29-.22.5-.5.5-.92l.28-.04-.04-.28c.27.02.35-.23.51-.43-.01-.29-.25-.25-.4-.3-.31-.09-.35-.03-.58-.06-.48-.06-1.52-.78-2.11-.83-.14-.01-.33.07-.49.07l-.55-.84c-.22-.59.49-.76.23-1.38.45.03.56-.38.82-.69.22.25.59-.02.85.02.07,0,.21.19.32.24.56.27.56.32,1.19.39,1.19.14,2.14.79,3.16,1.24.44.2.38.68.5.99.02.05.2.07.18.26,0,.06-.11.1-.12.16-.01.17.09.39.08.56,0,.05-.26.81-.3.89-.29.6-1.04,1.47-1.4,2.05-.18.29-.47.54-.58.86Z"/><path d="M92.98,15.09c-.24.06-.54.04-.76.11-.05.02-.09.23-.33.19l-.29.96c-.27,1.23-.17,2.4-.33,3.59-.04.3-.19.75-.02.85l-.05.64c-.15.04-.35.02-.49.07-.05.02-.07.14-.12.16-.12.04-.44.09-.56.08-.05,0-.09-.1-.16-.12-.08-.02-.31,0-.38-.16-.17-.38-.28-.47-.54-.77-.18-.21-.33-.44-.52-.63l-.04-.28c.23-.25,0-.65,0-.99,0-.39.19-.95.24-1.31.08-.67.06-1.37.13-2,.03-.24.38-.67.29-.96l.28-.04c-.03-.48.58-.96.97-1.13l-.04-.28c.24.03.42-.28.58-.37.07-.04.19,0,.28-.04.05-.02.07-.14.12-.16.25-.08.97-.18,1.25-.18.05,0,.1.12.16.12.17,0,.39-.09.56-.08.28.02.96.52,1.23.67.03.02.11-.04.14-.02.16.09.43.29.56.42.04.04.5.59.52.63.07.19.03.5.1.69.02.05.3.31.34.38.63,1.22.62,2.71.31,4.07.21.12.27.56.26.81-.01.49-.15.97-.33,1.61-.02.09.1.41-.14.52-.32.14-.52-.06-.58-.06-.32,0-.59,0-.85-.02-.3-.01-.53.2-.79-.1-.02-.03,0-.1-.02-.14-.04-.05-.13-.07-.16-.12-.06-.1.03-.32-.2-.4l.04-.71c.34-.84,0-1.91.01-2.84,0-.19.03-.47.04-.71,0-.05.11-.1.12-.16.02-.19-.35-1.01-.46-1.21-.09-.17-.39-.34-.37-.58Z"/><path d="M85.2,13.24c0,.31.11.43.37.58l-.08.44c.51.69.55,1.62.5,2.48-.02.3-.12.86-.12,1.15,0,.26.22.8-.08.93-.16.07-.88.15-1.11.16-.19,0-.78-.11-1.01-.14-.1-.01-.23.05-.35.05.07-.27-.2-.43-.21-.47-.06-.21-.17-.91-.16-1.11,0-.05.21-.41.22-.46.04-.6-.39-1.67-.32-2.22,0-.03.16-.29.22-.46.11-.31.33-.64.29-.96.25-.14.43.06.51.07.15.02.52.06.58.06.24,0,.52-.1.76-.11Z"/><path d="M83.93,7.47c-.07.41.56.34.65.54l.14.97-1.25,1.67-.28.04c-.3-.15-.76-.35-1.01-.63-.09-.1-.17-.43-.36-.52l-.04-1.27.79-.89c.34.31.57.43,1.03.28.05-.02.09-.23.33-.19Z"/></g></svg></a>
+    <h1>Edge <span>Type</span></h1>
+    <p>沿邊排字工具 v1.0</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">形狀 <small>R 隨機</small></div>
+    <div class="btn-row">
+      <button class="btn primary" id="btn-random">隨機生成</button>
+      <button class="btn" id="btn-draw">畫新形狀</button>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <div class="field-head"><span>全部轉角圓滑</span><output id="out-round-all">0</output></div>
+      <input type="range" id="round-all" min="0" max="300" value="0">
+    </div>
+    <div class="field" id="vertex-field">
+      <div class="field-head"><span>選中錨點的圓角</span><output id="out-round-one">—</output></div>
+      <input type="range" id="round-one" min="0" max="500" value="0" disabled>
+    </div>
+    <div class="row"><span>形狀顏色</span><input type="color" id="shape-color" value="#ff2448"></div>
+    <div class="hint">
+      <b>拖錨點</b>改形狀，Shift 鎖水平／垂直<br>
+      <b>雙擊邊線</b>加錨點，<b>Delete</b> 刪錨點<br>
+      <b>拖形狀內部</b>整個移動
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">畫布</div>
+    <div class="btn-grid" id="size-presets">
+      <button class="btn" data-w="1240" data-h="1754">A4 直</button>
+      <button class="btn" data-w="1754" data-h="1240">A4 橫</button>
+      <button class="btn" data-w="1080" data-h="1350">IG 直式</button>
+      <button class="btn" data-w="1080" data-h="1080">IG 方形</button>
+      <button class="btn" data-w="1080" data-h="1920">限動</button>
+      <button class="btn" data-w="1600" data-h="900">16:9</button>
+    </div>
+    <div class="size-inputs">
+      <input type="number" id="custom-w" min="200" max="5000"> ×
+      <input type="number" id="custom-h" min="200" max="5000">
+      <button class="btn" id="btn-size" style="padding:6px 10px">套用</button>
+    </div>
+    <div class="row"><span>背景色</span><input type="color" id="bg-color" value="#f4f1ea"></div>
+    <div class="row"><span>顯示控制點 <small>(H)</small></span><input type="checkbox" id="show-guides" checked style="accent-color:var(--accent)"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">匯出</div>
+    <div class="btn-row">
+      <button class="btn primary" id="btn-svg">SVG</button>
+      <button class="btn" id="btn-png">PNG</button>
+      <select id="png-scale" style="width:62px;flex:none"><option value="1">1x</option><option value="2" selected>2x</option><option value="3">3x</option></select>
+    </div>
+    <div class="hint">SVG 的沿邊文字是「路徑文字」，進 Illustrator 還能改字。電腦要裝同一套字型才會一樣。</div>
+    <div id="save-status">自動存在這個瀏覽器</div>
+  </div>
+</aside>
+
+<!-- ─── STAGE ─── -->
+<main id="stage">
+  <canvas id="canvas"></canvas>
+  <div id="mode-badge"></div>
+  <div id="stage-foot">Cmd+Z 復原 · Shift+Cmd+Z 重做 · 拖文字可以沿著邊滑動</div>
+</main>
+
+<!-- ─── RIGHT ─── -->
+<aside class="panel" id="right-panel">
+  <div class="section">
+    <div class="section-label">文字</div>
+    <div class="btn-row">
+      <button class="btn primary" id="btn-add-edge">＋ 沿邊文字</button>
+      <button class="btn" id="btn-add-free">＋ 自由文字</button>
+    </div>
+  </div>
+  <div class="section" style="border-bottom:none">
+    <div id="text-list"></div>
+  </div>
+</aside>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// 狀態
+// ═══════════════════════════════════════════════════════════
+const FONTS = [
+  ['Archivo', 'Archivo'],
+  ['Instrument Sans', 'Instrument Sans'],
+  ['Bricolage Grotesque', 'Bricolage Grotesque'],
+  ['Instrument Serif', 'Instrument Serif'],
+  ['DM Serif Display', 'DM Serif Display'],
+  ['Space Mono', 'Space Mono'],
+  ['Bebas Neue', 'Bebas Neue'],
+  ['Noto Sans TC', '思源黑體 Noto Sans TC'],
+  ['Noto Serif TC', '思源宋體 Noto Serif TC'],
+];
+const STORE_KEY = 'minz-edge-type';
+
+let state;            // 可存檔／可復原的全部內容
+let selText = null;   // 選中的文字 id
+let selVertex = null; // 選中的錨點 index
+let shapeSelected = false;
+let showGuides = true;
+let textCounter = 0;
+
+function defaultState() {
+  return {
+    W: 1240, H: 1754,
+    bg: '#f4f1ea',
+    shape: { color: '#ff2448', pts: [] },
+    texts: [
+      edgeText({ content: 'LECTURES & WORKSHOPS', pos: 0.16, size: 40 }),
+      edgeText({ content: 'DESIGN 設計週', pos: 0.6, size: 56 }),
+      edgeText({ content: 'ABSTRACT ART CENTER', pos: 0.8, size: 52, weight: 700 }),
+      edgeText({ content: 'JULY 2026', pos: 0.68, size: 34, side: 'in' }),
+      freeText({ content: 'SUMMER\nPROGRAMS', x: 680, y: 1000, size: 120, color: '#8fd3e8', weight: 500 }),
+    ],
+  };
+}
+function edgeText(o) {
+  return { id: ++textCounter, mode: 'edge', content: '文字', font: 'Archivo', weight: 500, size: 48,
+    color: '#0a1a2b', tracking: 2, gap: 14, side: 'out', reverse: false, pos: 0.3, ...o };
+}
+function freeText(o) {
+  return { id: ++textCounter, mode: 'free', content: '標題', font: 'Archivo', weight: 500, size: 96,
+    color: '#0a1a2b', tracking: 2, lineHeight: 1.05, x: 600, y: 800, rotation: 0, ...o };
+}
+
+// ═══════════════════════════════════════════════════════════
+// 幾何：外框（含圓角）
+// ═══════════════════════════════════════════════════════════
+const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y });
+const len = v => Math.hypot(v.x, v.y);
+const norm = v => { const l = len(v) || 1; return { x: v.x / l, y: v.y / l }; };
+
+function signedArea(pts) {
+  let s = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length];
+    s += a.x * b.y - b.x * a.y;
+  }
+  return s / 2;
+}
+
+// 錨點的圓角：回傳切點、圓心、半徑；半徑太大會自動縮到兩邊各一半
+function fillet(prev, v, next, r) {
+  if (!r || r <= 0) return null;
+  const ra = sub(prev, v), rb = sub(next, v);
+  const a = norm(ra), b = norm(rb);
+  const cos = Math.max(-1, Math.min(1, a.x * b.x + a.y * b.y));
+  const ang = Math.acos(cos);
+  if (ang < 0.02 || ang > Math.PI - 0.02) return null;
+  const half = ang / 2;
+  let t = r / Math.tan(half);
+  const maxT = Math.min(len(ra), len(rb)) * 0.5;
+  if (t > maxT) { t = maxT; r = t * Math.tan(half); }
+  const t0 = { x: v.x + a.x * t, y: v.y + a.y * t };
+  const t1 = { x: v.x + b.x * t, y: v.y + b.y * t };
+  const bis = norm({ x: a.x + b.x, y: a.y + b.y });
+  const c = { x: v.x + bis.x * r / Math.sin(half), y: v.y + bis.y * r / Math.sin(half) };
+  const a0 = Math.atan2(t0.y - c.y, t0.x - c.x);
+  let d = Math.atan2(t1.y - c.y, t1.x - c.x) - a0;
+  while (d > Math.PI) d -= 2 * Math.PI;
+  while (d < -Math.PI) d += 2 * Math.PI;
+  return { t0, t1, c, r, a0, d };
+}
+
+// 外框折線（圓角取樣成小段），一律整理成順時針（畫面上），外側法線才會一致朝外
+function buildOutline(shape) {
+  const P = shape.pts, n = P.length;
+  if (n < 3) return [];
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const f = fillet(P[(i - 1 + n) % n], P[i], P[(i + 1) % n], P[i].r);
+    if (!f) { out.push({ x: P[i].x, y: P[i].y }); continue; }
+    const steps = Math.max(4, Math.ceil(Math.abs(f.d) * f.r / 5));
+    for (let k = 0; k <= steps; k++) {
+      const a = f.a0 + f.d * k / steps;
+      out.push({ x: f.c.x + Math.cos(a) * f.r, y: f.c.y + Math.sin(a) * f.r });
+    }
+  }
+  // 去掉重複點
+  const clean = out.filter((p, i) => len(sub(p, out[(i + 1) % out.length])) > 0.01);
+  return signedArea(clean) < 0 ? clean.reverse() : clean;
+}
+
+// SVG 用的外框路徑：圓角輸出成真正的弧線，進 Illustrator 比較好改
+function outlineSVGPath(shape) {
+  const P = shape.pts, n = P.length;
+  if (n < 3) return '';
+  const f = (v) => +v.toFixed(2);
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const fl = fillet(P[(i - 1 + n) % n], P[i], P[(i + 1) % n], P[i].r);
+    if (!fl) { d += (d ? 'L' : 'M') + f(P[i].x) + ',' + f(P[i].y); continue; }
+    d += (d ? 'L' : 'M') + f(fl.t0.x) + ',' + f(fl.t0.y);
+    d += `A${f(fl.r)},${f(fl.r)} 0 0 ${fl.d > 0 ? 1 : 0} ${f(fl.t1.x)},${f(fl.t1.y)}`;
+  }
+  return d + 'Z';
+}
+
+// ═══════════════════════════════════════════════════════════
+// 幾何：偏移路徑（文字基線）
+// ═══════════════════════════════════════════════════════════
+function distToSeg(p, a, b) {
+  const abx = b.x - a.x, aby = b.y - a.y;
+  const l2 = abx * abx + aby * aby || 1;
+  const t = Math.max(0, Math.min(1, ((p.x - a.x) * abx + (p.y - a.y) * aby) / l2));
+  return Math.hypot(p.x - (a.x + abx * t), p.y - (a.y + aby * t));
+}
+
+// 把外框往外（d>0）或往內（d<0）推 |d|：
+// 凸角往外推會裂開 → 補一段圓弧，字在轉角會順順地折過去；
+// 往內縮的那側用兩條線的交點（斜接），最後把離外框太近的點（自我交叉的小迴圈）清掉
+function offsetPath(outline, d) {
+  const n = outline.length;
+  if (n < 3) return [];
+  if (Math.abs(d) < 0.01) return outline.slice();
+  const T = [], N = [];
+  for (let i = 0; i < n; i++) {
+    const t = norm(sub(outline[(i + 1) % n], outline[i]));
+    T.push(t); N.push({ x: t.y, y: -t.x });
+  }
+  const pts = [];
+  for (let k = 0; k < n; k++) {
+    const i0 = (k - 1 + n) % n, p = outline[k];
+    const n0 = N[i0], n1 = N[k], t0 = T[i0], t1 = T[k];
+    const cross = t0.x * t1.y - t0.y * t1.x;
+    const opens = (cross > 0 && d > 0) || (cross < 0 && d < 0);
+    if (opens) {
+      let a0 = Math.atan2(n0.y, n0.x), a1 = Math.atan2(n1.y, n1.x);
+      let da = a1 - a0;
+      while (da > Math.PI) da -= 2 * Math.PI;
+      while (da < -Math.PI) da += 2 * Math.PI;
+      const steps = Math.max(1, Math.ceil(Math.abs(da) / 0.12));
+      for (let s = 0; s <= steps; s++) {
+        const a = a0 + da * s / steps;
+        pts.push({ x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d });
+      }
+    } else {
+      // 兩條偏移線求交點
+      const A = { x: p.x + n0.x * d, y: p.y + n0.y * d };
+      const B = { x: p.x + n1.x * d, y: p.y + n1.y * d };
+      const den = t0.x * t1.y - t0.y * t1.x;
+      if (Math.abs(den) < 1e-6) { pts.push(B); continue; }
+      const u = ((B.x - A.x) * t1.y - (B.y - A.y) * t1.x) / den;
+      const X = { x: A.x + t0.x * u, y: A.y + t0.y * u };
+      if (Math.hypot(X.x - p.x, X.y - p.y) > Math.abs(d) * 6) { pts.push(A, B); }
+      else pts.push(X);
+    }
+  }
+  // 清掉自我交叉產生的點：正確的偏移點離外框應該剛好 |d|
+  const lim = Math.abs(d) * 0.97 - 0.5;
+  const kept = pts.filter(q => {
+    for (let i = 0; i < n; i++) if (distToSeg(q, outline[i], outline[(i + 1) % n]) < lim) return false;
+    return true;
+  });
+  return kept.length >= 3 ? kept : pts;
+}
+
+// 封閉折線的弧長取樣器
+function sampler(pts) {
+  const cum = [0];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length];
+    cum.push(cum[i] + Math.hypot(b.x - a.x, b.y - a.y));
+  }
+  const L = cum[cum.length - 1] || 1;
+  function at(s) {
+    s = ((s % L) + L) % L;
+    let lo = 0, hi = pts.length - 1;
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (cum[m] <= s) lo = m; else hi = m - 1; }
+    const a = pts[lo], b = pts[(lo + 1) % pts.length];
+    const seg = cum[lo + 1] - cum[lo] || 1, u = (s - cum[lo]) / seg;
+    return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
+  }
+  // 點投影到路徑上，回傳弧長位置
+  function project(p) {
+    let best = Infinity, bestS = 0;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length];
+      const abx = b.x - a.x, aby = b.y - a.y, l2 = abx * abx + aby * aby || 1;
+      const t = Math.max(0, Math.min(1, ((p.x - a.x) * abx + (p.y - a.y) * aby) / l2));
+      const dd = Math.hypot(p.x - (a.x + abx * t), p.y - (a.y + aby * t));
+      if (dd < best) { best = dd; bestS = cum[i] + Math.sqrt(l2) * t; }
+    }
+    return { s: bestS, dist: best };
+  }
+  return { pts, cum, L, at, project };
+}
+
+// ═══════════════════════════════════════════════════════════
+// 文字排版
+// ═══════════════════════════════════════════════════════════
+const measureCtx = document.createElement('canvas').getContext('2d');
+const fontStr = t => `${t.weight} ${t.size}px "${t.font}", "Noto Sans TC", sans-serif`;
+const fontsRequested = new Set();
+function ensureFont(t) {
+  const key = `${t.weight} 40px "${t.font}"`;
+  if (fontsRequested.has(key)) return;
+  fontsRequested.add(key);
+  document.fonts.load(key, t.content || 'A').then(() => { layoutCache.clear(); render(); });
+}
+
+let outlineCache = { key: '', outline: [] };
+function getOutline() {
+  const key = JSON.stringify(state.shape.pts);
+  if (key !== outlineCache.key) outlineCache = { key, outline: buildOutline(state.shape) };
+  return outlineCache.outline;
+}
+
+// 每段沿邊文字算出：基線路徑、每個字的位置與角度
+const layoutCache = new Map();
+function layoutEdge(t) {
+  const outline = getOutline();
+  if (outline.length < 3) return null;
+  ensureFont(t);
+  const key = outlineCache.key + JSON.stringify(t);
+  if (layoutCache.has(key)) return layoutCache.get(key);
+
+  measureCtx.font = fontStr(t);
+  const chars = [...(t.content || '').replace(/\n/g, ' ')];
+  const m = measureCtx.measureText(t.content || 'A');
+  const asc = m.actualBoundingBoxAscent || t.size * 0.72;
+
+  // 正向：字頭朝外；反向：路徑倒著走，字頭朝內
+  // 外側的字要貼著外框，所以「字頭朝內」時基線要再往外推一個字高
+  const out = t.side === 'out';
+  const d = out ? (t.reverse ? t.gap + asc : t.gap) : -(t.reverse ? t.gap : t.gap + asc);
+  let path = offsetPath(outline, d);
+  if (t.reverse) path = path.slice().reverse();
+  const S = sampler(path);
+
+  const widths = chars.map(c => measureCtx.measureText(c).width);
+  const total = widths.reduce((a, b) => a + b, 0) + t.tracking * Math.max(0, chars.length - 1);
+  const center = (t.reverse ? 1 - t.pos : t.pos) * S.L;
+  const glyphs = [];
+  let acc = center - total / 2;
+  chars.forEach((ch, i) => {
+    const w = widths[i], mid = acc + w / 2;
+    const p = S.at(mid);
+    const hw = Math.max(w / 2, 2);
+    const a = S.at(mid - hw), b = S.at(mid + hw);
+    glyphs.push({ ch, x: p.x, y: p.y, ang: Math.atan2(b.y - a.y, b.x - a.x), w });
+    acc += w + t.tracking;
+  });
+  const res = { glyphs, S, asc, center, total };
+  if (layoutCache.size > 200) layoutCache.clear();
+  layoutCache.set(key, res);
+  return res;
+}
+
+function freeLines(t) {
+  measureCtx.font = fontStr(t);
+  const lines = (t.content || '').split('\n');
+  const lh = t.size * t.lineHeight;
+  const widths = lines.map(l => trackedWidth(l, t));
+  return { lines, lh, widths, h: lh * lines.length };
+}
+function trackedWidth(str, t) {
+  const cs = [...str];
+  return cs.reduce((a, c) => a + measureCtx.measureText(c).width, 0) + t.tracking * Math.max(0, cs.length - 1);
+}
+
+// ═══════════════════════════════════════════════════════════
+// 繪製
+// ═══════════════════════════════════════════════════════════
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+function drawScene(c, guides) {
+  const { W, H } = state;
+  c.fillStyle = state.bg;
+  c.fillRect(0, 0, W, H);
+
+  const outline = getOutline();
+  if (outline.length >= 3) {
+    c.fillStyle = state.shape.color;
+    c.beginPath();
+    outline.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y));
+    c.closePath();
+    c.fill();
+  }
+
+  state.texts.forEach(t => {
+    c.fillStyle = t.color;
+    c.font = fontStr(t);
+    c.textBaseline = 'alphabetic';
+    if (t.mode === 'edge') {
+      const L = layoutEdge(t);
+      if (!L) return;
+      c.textAlign = 'center';
+      L.glyphs.forEach(g => {
+        c.save(); c.translate(g.x, g.y); c.rotate(g.ang); c.fillText(g.ch, 0, 0); c.restore();
+      });
+    } else {
+      ensureFont(t);
+      const F = freeLines(t);
+      c.save();
+      c.translate(t.x, t.y);
+      c.rotate(t.rotation * Math.PI / 180);
+      c.textAlign = 'left';
+      F.lines.forEach((line, i) => {
+        let x = -F.widths[i] / 2;
+        const y = -F.h / 2 + F.lh * (i + 0.8);
+        for (const ch of line) { c.fillText(ch, x, y); x += measureCtx.measureText(ch).width + t.tracking; }
+      });
+      c.restore();
+    }
+  });
+
+  if (guides) drawGuides(c);
+}
+
+function uiK() { return state.W / canvas.getBoundingClientRect().width; }
+
+function drawGuides(c) {
+  const k = uiK();
+  const P = state.shape.pts;
+
+  // 選中文字：顯示它的基線路徑
+  const st = state.texts.find(t => t.id === selText);
+  if (st && st.mode === 'edge') {
+    const L = layoutEdge(st);
+    if (L) {
+      c.save();
+      c.strokeStyle = 'rgba(27,82,221,.55)'; c.lineWidth = 1.2 * k; c.setLineDash([5 * k, 5 * k]);
+      c.beginPath(); L.S.pts.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.closePath(); c.stroke();
+      c.restore();
+    }
+  }
+  if (st && st.mode === 'free') {
+    const F = freeLines(st), w = Math.max(...F.widths);
+    c.save(); c.translate(st.x, st.y); c.rotate(st.rotation * Math.PI / 180);
+    c.strokeStyle = '#1b52dd'; c.lineWidth = 1.2 * k; c.setLineDash([5 * k, 4 * k]);
+    c.strokeRect(-w / 2 - 8 * k, -F.h / 2 - 6 * k, w + 16 * k, F.h + 12 * k);
+    c.restore();
+  }
+
+  if (drawing) { drawDrawing(c, k); return; }
+  if (!showGuides || P.length < 3) return;
+
+  // 原始多邊形（有圓角時看得到原本的角在哪）＋錨點
+  c.save();
+  c.strokeStyle = shapeSelected ? 'rgba(27,82,221,.8)' : 'rgba(27,82,221,.35)';
+  c.lineWidth = 1 * k;
+  c.setLineDash(P.some(p => p.r > 0) ? [3 * k, 4 * k] : []);
+  c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.closePath(); c.stroke();
+  c.setLineDash([]);
+  P.forEach((p, i) => {
+    const s = (i === selVertex ? 6 : 4.5) * k;
+    c.fillStyle = i === selVertex ? '#1b52dd' : '#fff';
+    c.strokeStyle = '#1b52dd'; c.lineWidth = 1.5 * k;
+    c.fillRect(p.x - s, p.y - s, s * 2, s * 2);
+    c.strokeRect(p.x - s, p.y - s, s * 2, s * 2);
+  });
+  c.restore();
+}
+
+function render() {
+  if (canvas.width !== state.W || canvas.height !== state.H) {
+    canvas.width = state.W; canvas.height = state.H; fitView();
+  }
+  drawScene(ctx, true);
+  scheduleSave();
+}
+
+function fitView() {
+  const stage = document.getElementById('stage');
+  const s = Math.min((stage.clientWidth - 80) / state.W, (stage.clientHeight - 90) / state.H, 1);
+  canvas.style.width = state.W * s + 'px';
+  canvas.style.height = state.H * s + 'px';
+}
+window.addEventListener('resize', () => { fitView(); render(); });
+
+// ═══════════════════════════════════════════════════════════
+// 隨機形狀
+// ═══════════════════════════════════════════════════════════
+function segIntersect(a, b, c, d) {
+  const o = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
+  return o(a, b, c) !== o(a, b, d) && o(c, d, a) !== o(c, d, b) && o(a, b, c) && o(c, d, a);
+}
+function selfIntersects(P) {
+  const n = P.length;
+  for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) {
+    if (i === 0 && j === n - 1) continue;
+    if (segIntersect(P[i], P[(i + 1) % n], P[j], P[(j + 1) % n])) return true;
+  }
+  return false;
+}
+
+// 參考海報那種：大塊、有一兩個凹口、常有垂直／水平的邊，偶爾一個大圓角
+function randomShape() {
+  const { W, H } = state;
+  const cx = W / 2, cy = H / 2, rx = W * 0.42, ry = H * 0.42;
+  const mx = W * 0.07, my = H * 0.06;
+  for (let tries = 0; tries < 60; tries++) {
+    const n = 6 + Math.floor(Math.random() * 4);
+    const start = Math.random() * Math.PI * 2;
+    const P = [];
+    for (let i = 0; i < n; i++) {
+      const a = start + (i + (Math.random() - 0.5) * 0.6) * Math.PI * 2 / n;
+      const k = 0.88 + Math.random() * 0.3;
+      P.push({ x: cx + Math.cos(a) * rx * k * 1.15, y: cy + Math.sin(a) * ry * k * 1.1, r: 0 });
+    }
+    // 凹口
+    const notches = Math.random() < 0.8 ? 1 + (Math.random() < 0.35 ? 1 : 0) : 0;
+    for (let j = 0; j < notches; j++) {
+      const i = Math.floor(Math.random() * n), p = P[i];
+      const k = 0.3 + Math.random() * 0.25;
+      p.x = cx + (p.x - cx) * k; p.y = cy + (p.y - cy) * k;
+    }
+    // 拉直：部分邊變成垂直或水平
+    for (let i = 0; i < n; i++) {
+      if (Math.random() < 0.45) {
+        const prev = P[(i - 1 + n) % n], p = P[i];
+        if (Math.abs(p.x - prev.x) < Math.abs(p.y - prev.y)) p.x = prev.x; else p.y = prev.y;
+      }
+    }
+    P.forEach(p => {
+      p.x = Math.round(Math.max(mx, Math.min(W - mx, p.x)));
+      p.y = Math.round(Math.max(my, Math.min(H - my, p.y)));
+    });
+    // 偶爾一個大圓角
+    if (Math.random() < 0.35) P[Math.floor(Math.random() * n)].r = Math.round(Math.min(W, H) * (0.12 + Math.random() * 0.15));
+    const ok = !selfIntersects(P) && Math.abs(signedArea(P)) > W * H * 0.28 &&
+      P.every((p, i) => len(sub(p, P[(i + 1) % n])) > Math.min(W, H) * 0.06);
+    if (ok) return P;
+  }
+  return [{ x: W * .2, y: H * .15, r: 0 }, { x: W * .85, y: H * .1, r: 0 }, { x: W * .85, y: H * .85, r: 0 }, { x: W * .15, y: H * .8, r: 0 }];
+}
+
+// ═══════════════════════════════════════════════════════════
+// 復原
+// ═══════════════════════════════════════════════════════════
+const undoStack = [], redoStack = [];
+let lastCheckpoint = { key: null, time: 0 };
+function pushUndo() {
+  undoStack.push(JSON.stringify(state));
+  if (undoStack.length > 120) undoStack.shift();
+  redoStack.length = 0;
+  lastCheckpoint.key = null;
+}
+// 連續拖滑桿只記一步
+function checkpoint(key) {
+  const now = Date.now();
+  if (lastCheckpoint.key === key && now - lastCheckpoint.time < 1200) { lastCheckpoint.time = now; return; }
+  pushUndo();
+  lastCheckpoint = { key, time: now };
+}
+function restore(json) {
+  state = JSON.parse(json);
+  if (selVertex !== null && selVertex >= state.shape.pts.length) selVertex = null;
+  if (!state.texts.some(t => t.id === selText)) selText = null;
+  syncUI(); render();
+}
+function undo() { if (!undoStack.length) return; redoStack.push(JSON.stringify(state)); restore(undoStack.pop()); }
+function redo() { if (!redoStack.length) return; undoStack.push(JSON.stringify(state)); restore(redoStack.pop()); }
+
+// ═══════════════════════════════════════════════════════════
+// 滑鼠互動
+// ═══════════════════════════════════════════════════════════
+let drag = null;      // { kind: 'vertex'|'shape'|'edgeText'|'freeText', ... }
+let drawing = null;   // 畫新形狀中：{ pts: [], mouse }
+
+function canvasPos(e) {
+  const r = canvas.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * state.W / r.width, y: (e.clientY - r.top) * state.H / r.height };
+}
+
+function hitVertex(p) {
+  if (!showGuides) return null;
+  const k = uiK(), P = state.shape.pts;
+  for (let i = P.length - 1; i >= 0; i--) if (Math.hypot(p.x - P[i].x, p.y - P[i].y) < 10 * k) return i;
+  return null;
+}
+
+function hitText(p) {
+  for (let ti = state.texts.length - 1; ti >= 0; ti--) {
+    const t = state.texts[ti];
+    if (t.mode === 'edge') {
+      const L = layoutEdge(t);
+      if (!L) continue;
+      for (const g of L.glyphs) {
+        // 字的中心在基線往字頭方向半個字高
+        const cx = g.x + Math.sin(g.ang) * L.asc / 2, cy = g.y - Math.cos(g.ang) * L.asc / 2;
+        if (Math.hypot(p.x - cx, p.y - cy) < Math.max(t.size * 0.55, g.w * 0.6)) return t;
+      }
+    } else {
+      const F = freeLines(t), w = Math.max(...F.widths);
+      const a = -t.rotation * Math.PI / 180, dx = p.x - t.x, dy = p.y - t.y;
+      const lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
+      if (Math.abs(lx) < w / 2 + 8 && Math.abs(ly) < F.h / 2 + 6) return t;
+    }
+  }
+  return null;
+}
+
+function insideShape(p) {
+  const o = getOutline();
+  if (o.length < 3) return false;
+  let inside = false;
+  for (let i = 0, j = o.length - 1; i < o.length; j = i++) {
+    if ((o[i].y > p.y) !== (o[j].y > p.y) &&
+        p.x < (o[j].x - o[i].x) * (p.y - o[i].y) / (o[j].y - o[i].y) + o[i].x) inside = !inside;
+  }
+  return inside;
+}
+
+canvas.addEventListener('mousedown', e => {
+  const p = canvasPos(e);
+  if (drawing) {
+    const k = uiK();
+    if (drawing.pts.length >= 3 && Math.hypot(p.x - drawing.pts[0].x, p.y - drawing.pts[0].y) < 12 * k) { finishDrawing(); return; }
+    let q = { x: Math.round(p.x), y: Math.round(p.y), r: 0 };
+    if (e.shiftKey && drawing.pts.length) q = axisLock(drawing.pts[drawing.pts.length - 1], q);
+    drawing.pts.push(q);
+    render();
+    return;
+  }
+
+  const v = hitVertex(p);
+  if (v !== null) {
+    selVertex = v; shapeSelected = true; selText = null;
+    drag = { kind: 'vertex', i: v, moved: false };
+    syncUI(); render(); return;
+  }
+  const t = hitText(p);
+  if (t) {
+    selText = t.id; selVertex = null; shapeSelected = false;
+    if (t.mode === 'edge') {
+      const L = layoutEdge(t);
+      const pr = L.S.project(p);
+      const mousePos = pr.s / L.S.L;
+      const textPos = L.center / L.S.L;
+      drag = { kind: 'edgeText', t, offset: textPos - mousePos, moved: false };
+    } else {
+      drag = { kind: 'freeText', t, dx: t.x - p.x, dy: t.y - p.y, moved: false };
+    }
+    syncUI(); render(); return;
+  }
+  if (insideShape(p)) {
+    shapeSelected = true; selText = null; selVertex = null;
+    drag = { kind: 'shape', start: p, orig: JSON.parse(JSON.stringify(state.shape.pts)), moved: false };
+    syncUI(); render(); return;
+  }
+  shapeSelected = false; selText = null; selVertex = null;
+  syncUI(); render();
+});
+
+function axisLock(from, q) {
+  if (Math.abs(q.x - from.x) > Math.abs(q.y - from.y)) return { ...q, y: from.y };
+  return { ...q, x: from.x };
+}
+
+window.addEventListener('mousemove', e => {
+  const p = canvasPos(e);
+  if (drawing) { drawing.mouse = e.shiftKey && drawing.pts.length ? axisLock(drawing.pts[drawing.pts.length - 1], p) : p; render(); return; }
+  if (!drag) { updateCursor(p); return; }
+  if (!drag.moved) { pushUndo(); drag.moved = true; }
+
+  if (drag.kind === 'vertex') {
+    const P = state.shape.pts, n = P.length, pt = P[drag.i];
+    let q = { x: Math.round(p.x), y: Math.round(p.y) };
+    // Shift：對齊前一個或後一個錨點（看哪個比較近），拉出垂直／水平邊
+    if (e.shiftKey) {
+      const prev = P[(drag.i - 1 + n) % n], next = P[(drag.i + 1) % n];
+      const cands = [{ x: prev.x, y: q.y }, { x: q.x, y: prev.y }, { x: next.x, y: q.y }, { x: q.x, y: next.y }];
+      q = cands.reduce((a, b) => Math.hypot(b.x - p.x, b.y - p.y) < Math.hypot(a.x - p.x, a.y - p.y) ? b : a);
+    }
+    pt.x = q.x; pt.y = q.y;
+  } else if (drag.kind === 'shape') {
+    let dx = p.x - drag.start.x, dy = p.y - drag.start.y;
+    if (e.shiftKey) { if (Math.abs(dx) > Math.abs(dy)) dy = 0; else dx = 0; }
+    state.shape.pts.forEach((pt, i) => { pt.x = Math.round(drag.orig[i].x + dx); pt.y = Math.round(drag.orig[i].y + dy); });
+  } else if (drag.kind === 'edgeText') {
+    const t = drag.t, L = layoutEdge(t);
+    const mp = L.S.project(p).s / L.S.L;
+    let pos = mp + drag.offset;
+    if (t.reverse) pos = 1 - pos;
+    t.pos = ((pos % 1) + 1) % 1;
+  } else if (drag.kind === 'freeText') {
+    drag.t.x = Math.round(p.x + drag.dx); drag.t.y = Math.round(p.y + drag.dy);
+  }
+  render();
+});
+
+window.addEventListener('mouseup', () => {
+  if (drag && drag.kind === 'edgeText' && drag.moved) syncUI();
+  drag = null;
+});
+
+// 雙擊邊線加錨點
+canvas.addEventListener('dblclick', e => {
+  if (drawing) { if (drawing.pts.length >= 3) finishDrawing(); return; }
+  const p = canvasPos(e), P = state.shape.pts, k = uiK();
+  let best = null;
+  for (let i = 0; i < P.length; i++) {
+    const d = distToSeg(p, P[i], P[(i + 1) % P.length]);
+    if (d < 10 * k && (!best || d < best.d)) best = { i, d };
+  }
+  if (!best) return;
+  pushUndo();
+  P.splice(best.i + 1, 0, { x: Math.round(p.x), y: Math.round(p.y), r: 0 });
+  selVertex = best.i + 1; shapeSelected = true;
+  syncUI(); render();
+});
+
+function updateCursor(p) {
+  if (hitVertex(p) !== null) canvas.style.cursor = 'pointer';
+  else if (hitText(p)) canvas.style.cursor = 'grab';
+  else if (insideShape(p)) canvas.style.cursor = 'move';
+  else canvas.style.cursor = 'default';
+}
+
+// ─── 畫新形狀 ───
+function startDrawing() {
+  drawing = { pts: [], mouse: null };
+  selText = null; selVertex = null; shapeSelected = false;
+  canvas.style.cursor = 'crosshair';
+  badge('點一下放錨點 · Shift 拉水平／垂直 · 點起點或 Enter 完成 · Esc 取消');
+  syncUI(); render();
+}
+function finishDrawing() {
+  const pts = drawing.pts;
+  drawing = null; badge('');
+  canvas.style.cursor = 'default';
+  if (pts.length >= 3) {
+    pushUndo();
+    state.shape.pts = pts;
+    shapeSelected = true;
+  }
+  layoutCache.clear(); syncUI(); render();
+}
+function drawDrawing(c, k) {
+  const P = drawing.pts;
+  c.save();
+  c.strokeStyle = '#1b52dd'; c.lineWidth = 1.5 * k;
+  c.beginPath();
+  P.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y));
+  if (drawing.mouse && P.length) c.lineTo(drawing.mouse.x, drawing.mouse.y);
+  c.stroke();
+  P.forEach((p, i) => {
+    const s = (i === 0 && P.length >= 3 ? 7 : 4.5) * k;
+    c.fillStyle = i === 0 ? '#1b52dd' : '#fff';
+    c.fillRect(p.x - s, p.y - s, s * 2, s * 2); c.strokeRect(p.x - s, p.y - s, s * 2, s * 2);
+  });
+  c.restore();
+}
+function badge(msg) {
+  const b = document.getElementById('mode-badge');
+  if (msg) b.textContent = msg;
+  b.classList.toggle('show', !!msg);
+}
+
+// ═══════════════════════════════════════════════════════════
+// 鍵盤
+// ═══════════════════════════════════════════════════════════
+document.addEventListener('keydown', e => {
+  const el = document.activeElement;
+  const typing = el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && ['text', 'number'].includes(el.type)));
+  if (e.isComposing || e.keyCode === 229) return;
+  const k = e.key.toLowerCase(), mod = e.metaKey || e.ctrlKey;
+
+  if (mod && k === 'z') {
+    if (typing) return;  // 打字中讓輸入框自己復原
+    e.preventDefault(); el?.blur?.();
+    if (drawing) { drawing.pts.pop(); render(); return; }
+    e.shiftKey ? redo() : undo(); return;
+  }
+  if (mod && k === 'y' && !typing) { e.preventDefault(); redo(); return; }
+  if (typing) return;
+
+  if (drawing) {
+    if (e.key === 'Enter') { e.preventDefault(); if (drawing.pts.length >= 3) finishDrawing(); }
+    if (e.key === 'Escape') { drawing = null; badge(''); canvas.style.cursor = 'default'; render(); }
+    if (e.key === 'Backspace') { drawing.pts.pop(); render(); }
+    return;
+  }
+  if (k === 'r' && !mod) { doRandom(); return; }
+  if (k === 'h' && !mod) { showGuides = !showGuides; document.getElementById('show-guides').checked = showGuides; render(); return; }
+  if (e.key === 'Escape') { selText = null; selVertex = null; shapeSelected = false; syncUI(); render(); return; }
+  if (e.key === 'Backspace' || e.key === 'Delete') {
+    if (selVertex !== null && state.shape.pts.length > 3) {
+      pushUndo(); state.shape.pts.splice(selVertex, 1); selVertex = null; syncUI(); render();
+    } else if (selText !== null) {
+      deleteText(selText);
+    }
+    e.preventDefault();
+    return;
+  }
+  // 方向鍵：微調選中的錨點／文字／整個形狀
+  const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  if (arrows[e.key]) {
+    e.preventDefault();
+    const [dx, dy] = arrows[e.key].map(v => v * (e.shiftKey ? 10 : 1));
+    const t = state.texts.find(x => x.id === selText);
+    checkpoint('nudge');
+    if (selVertex !== null) { const p = state.shape.pts[selVertex]; p.x += dx; p.y += dy; }
+    else if (t && t.mode === 'free') { t.x += dx; t.y += dy; }
+    else if (t && t.mode === 'edge') { t.pos = ((t.pos + (dx + dy) * 0.002) % 1 + 1) % 1; syncUI(); }
+    else if (shapeSelected) state.shape.pts.forEach(p => { p.x += dx; p.y += dy; });
+    render();
+  }
+});
+
+// ═══════════════════════════════════════════════════════════
+// 面板
+// ═══════════════════════════════════════════════════════════
+const $ = id => document.getElementById(id);
+
+function doRandom() {
+  pushUndo();
+  state.shape.pts = randomShape();
+  selVertex = null;
+  syncUI(); render();
+}
+$('btn-random').onclick = doRandom;
+$('btn-draw').onclick = () => drawing ? finishDrawing() : startDrawing();
+$('shape-color').addEventListener('input', e => { checkpoint('shape-color'); state.shape.color = e.target.value; render(); });
+$('bg-color').addEventListener('input', e => { checkpoint('bg'); state.bg = e.target.value; render(); });
+$('show-guides').addEventListener('change', e => { showGuides = e.target.checked; render(); });
+$('round-all').addEventListener('input', e => {
+  checkpoint('round-all');
+  const r = +e.target.value;
+  state.shape.pts.forEach(p => p.r = r);
+  $('out-round-all').textContent = r;
+  syncUI(); render();
+});
+$('round-one').addEventListener('input', e => {
+  if (selVertex === null) return;
+  checkpoint('round-one' + selVertex);
+  state.shape.pts[selVertex].r = +e.target.value;
+  $('out-round-one').textContent = e.target.value;
+  render();
+});
+
+// 畫布尺寸：形狀與文字等比例縮放、置中
+function resizeCanvas(W, H) {
+  W = Math.max(200, Math.min(5000, Math.round(W))); H = Math.max(200, Math.min(5000, Math.round(H)));
+  if (W === state.W && H === state.H) return;
+  pushUndo();
+  const s = Math.min(W / state.W, H / state.H);
+  const ox = (W - state.W * s) / 2, oy = (H - state.H * s) / 2;
+  state.shape.pts.forEach(p => { p.x = Math.round(p.x * s + ox); p.y = Math.round(p.y * s + oy); p.r = Math.round(p.r * s); });
+  state.texts.forEach(t => {
+    t.size = Math.round(t.size * s);
+    if (t.mode === 'edge') t.gap = Math.round(t.gap * s);
+    else { t.x = Math.round(t.x * s + ox); t.y = Math.round(t.y * s + oy); }
+  });
+  state.W = W; state.H = H;
+  layoutCache.clear(); syncUI(); render();
+}
+document.querySelectorAll('#size-presets .btn').forEach(b => b.onclick = () => resizeCanvas(+b.dataset.w, +b.dataset.h));
+$('btn-size').onclick = () => resizeCanvas(+$('custom-w').value, +$('custom-h').value);
+
+$('btn-add-edge').onclick = () => {
+  pushUndo();
+  const t = edgeText({ content: 'NEW TEXT 新文字', pos: Math.random(), size: Math.round(state.W / 28) });
+  state.texts.push(t); selText = t.id; shapeSelected = false; selVertex = null;
+  syncUI(); render();
+  setTimeout(() => document.querySelector('.t-card.sel textarea')?.select(), 0);
+};
+$('btn-add-free').onclick = () => {
+  pushUndo();
+  const t = freeText({ content: '標題', x: state.W / 2, y: state.H / 2, size: Math.round(state.W / 12) });
+  state.texts.push(t); selText = t.id; shapeSelected = false; selVertex = null;
+  syncUI(); render();
+  setTimeout(() => document.querySelector('.t-card.sel textarea')?.select(), 0);
+};
+function deleteText(id) {
+  pushUndo();
+  state.texts = state.texts.filter(t => t.id !== id);
+  if (selText === id) selText = null;
+  syncUI(); render();
+}
+
+// 文字卡片：只在選取改變或新增刪除時重建，輸入時不重建（才不會打字打到一半失焦）
+let builtFor = '';
+function syncUI() {
+  $('shape-color').value = state.shape.color;
+  $('bg-color').value = state.bg;
+  $('custom-w').value = state.W; $('custom-h').value = state.H;
+  const ro = $('round-one');
+  if (selVertex !== null && state.shape.pts[selVertex]) {
+    ro.disabled = false; ro.value = state.shape.pts[selVertex].r || 0; $('out-round-one').textContent = ro.value;
+  } else { ro.disabled = true; $('out-round-one').textContent = '—'; }
+  document.querySelectorAll('#size-presets .btn').forEach(b =>
+    b.classList.toggle('active', +b.dataset.w === state.W && +b.dataset.h === state.H));
+  $('btn-draw').classList.toggle('active', !!drawing);
+  $('btn-draw').textContent = drawing ? '完成形狀' : '畫新形狀';
+
+  const sig = selText + '|' + state.texts.map(t => t.id + t.mode).join(',');
+  if (sig !== builtFor) { buildTextList(); builtFor = sig; }
+  else refreshTextList();
+}
+
+function buildTextList() {
+  const list = $('text-list');
+  list.innerHTML = '';
+  // 圖層在上面的排前面
+  [...state.texts].reverse().forEach(t => {
+    const card = document.createElement('div');
+    card.className = 't-card' + (t.id === selText ? ' sel' : '');
+    card.dataset.id = t.id;
+    const fontOpts = FONTS.map(([v, label]) => `<option value="${v}">${label}</option>`).join('');
+    card.innerHTML = `
+      <div class="t-head">
+        <span class="tag">${t.mode === 'edge' ? '沿邊' : '自由'}</span>
+        <span class="name"></span>
+        <button class="del" title="刪除">×</button>
+      </div>
+      <div class="t-body">
+        <textarea data-k="content" rows="2"></textarea>
+        <div class="field two">
+          <select data-k="font">${fontOpts}</select>
+          <select data-k="weight"><option value="400">Regular</option><option value="500">Medium</option><option value="700">Bold</option><option value="900">Black</option></select>
+        </div>
+        <div class="field"><div class="field-head"><span>字級</span><output data-o="size"></output></div>
+          <input type="range" data-k="size" min="10" max="${Math.round(state.W / 4)}"></div>
+        <div class="field"><div class="field-head"><span>字距</span><output data-o="tracking"></output></div>
+          <input type="range" data-k="tracking" min="-10" max="60"></div>
+        ${t.mode === 'edge' ? `
+        <div class="field"><div class="field-head"><span>離邊距離</span><output data-o="gap"></output></div>
+          <input type="range" data-k="gap" min="0" max="200"></div>
+        <div class="field"><div class="field-head"><span>位置</span><output data-o="pos"></output></div>
+          <input type="range" data-k="pos" min="0" max="1000"></div>
+        <div class="field two">
+          <div class="seg" data-seg="side"><button data-v="out">外側</button><button data-v="in">內側</button></div>
+          <div class="seg" data-seg="reverse"><button data-v="false">正向</button><button data-v="true">反向</button></div>
+        </div>` : `
+        <div class="field"><div class="field-head"><span>旋轉</span><output data-o="rotation"></output></div>
+          <input type="range" data-k="rotation" min="-180" max="180"></div>
+        <div class="field"><div class="field-head"><span>行距</span><output data-o="lineHeight"></output></div>
+          <input type="range" data-k="lineHeight" min="70" max="200"></div>`}
+        <div class="row"><span>顏色</span><input type="color" data-k="color"></div>
+      </div>`;
+    list.appendChild(card);
+
+    card.querySelector('.t-head').addEventListener('click', ev => {
+      if (ev.target.classList.contains('del')) { deleteText(t.id); return; }
+      selText = selText === t.id ? null : t.id; shapeSelected = false; selVertex = null;
+      syncUI(); render();
+    });
+    card.querySelectorAll('[data-k]').forEach(inp => {
+      const k = inp.dataset.k;
+      inp.addEventListener('input', () => {
+        const tt = state.texts.find(x => x.id === t.id);
+        if (!tt) return;
+        checkpoint('t' + t.id + k);
+        let v = inp.value;
+        if (['size', 'tracking', 'gap', 'rotation', 'weight'].includes(k)) v = +v;
+        if (k === 'pos') v = +v / 1000;
+        if (k === 'lineHeight') v = +v / 100;
+        tt[k] = v;
+        refreshTextList(); render();
+      });
+    });
+    card.querySelectorAll('[data-seg]').forEach(seg => {
+      seg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        const tt = state.texts.find(x => x.id === t.id);
+        pushUndo();
+        tt[seg.dataset.seg] = seg.dataset.seg === 'reverse' ? b.dataset.v === 'true' : b.dataset.v;
+        refreshTextList(); render();
+      }));
+    });
+  });
+  refreshTextList();
+}
+
+function refreshTextList() {
+  document.querySelectorAll('.t-card').forEach(card => {
+    const t = state.texts.find(x => x.id === +card.dataset.id);
+    if (!t) return;
+    card.querySelector('.name').textContent = (t.content || '（空白）').replace(/\n/g, ' ');
+    card.querySelector('.name').style.fontFamily = `"${t.font}", "Noto Sans TC"`;
+    card.querySelectorAll('[data-k]').forEach(inp => {
+      if (document.activeElement === inp) return;
+      const k = inp.dataset.k;
+      let v = t[k];
+      if (k === 'pos') v = Math.round(v * 1000);
+      if (k === 'lineHeight') v = Math.round(v * 100);
+      inp.value = v;
+    });
+    card.querySelectorAll('[data-o]').forEach(o => {
+      const k = o.dataset.o, v = t[k];
+      o.textContent = k === 'pos' ? Math.round(v * 100) + '%' : k === 'rotation' ? v + '°' : k === 'lineHeight' ? v.toFixed(2) : v;
+    });
+    card.querySelectorAll('[data-seg]').forEach(seg => seg.querySelectorAll('button').forEach(b =>
+      b.classList.toggle('on', String(t[seg.dataset.seg]) === b.dataset.v)));
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+// 匯出
+// ═══════════════════════════════════════════════════════════
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const stamp = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}`; };
+
+$('btn-png').onclick = async () => {
+  await document.fonts.ready;
+  const k = +$('png-scale').value;
+  const c = document.createElement('canvas');
+  c.width = state.W * k; c.height = state.H * k;
+  const cc = c.getContext('2d');
+  cc.scale(k, k);
+  drawScene(cc, false);
+  c.toBlob(b => download(b, `edge-type-${state.W * k}x${state.H * k}-${stamp()}.png`), 'image/png');
+};
+
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const f2 = v => +v.toFixed(2);
+
+// 沿邊文字 → SVG 路徑文字（textPath）
+// 路徑從「文字中心往回半圈」開始，文字放在路徑正中間，不會跨過起點被切斷
+function edgeTextSVG(t, i) {
+  const L = layoutEdge(t);
+  if (!L) return { def: '', body: '' };
+  const S = L.S, start = L.center - S.L / 2;
+  const s0 = ((start % S.L) + S.L) % S.L;
+  // 依序取 s0 之後的頂點，再接 s0 之前的頂點
+  const order = [];
+  for (let j = 0; j < S.pts.length; j++) if (S.cum[j] > s0) order.push(j);
+  for (let j = 0; j < S.pts.length; j++) if (S.cum[j] <= s0) order.push(j);
+  const path = [S.at(start), ...order.map(j => S.pts[j]), S.at(start)];
+  const d = 'M' + path.map(p => f2(p.x) + ',' + f2(p.y)).join('L');
+  const content = esc((t.content || '').replace(/\n/g, ' '));
+  return {
+    def: `<path id="edge-${i}" d="${d}" fill="none"/>`,
+    body: `<text font-family="'${t.font}'" font-size="${t.size}" font-weight="${t.weight}" fill="${t.color}" letter-spacing="${t.tracking}"><textPath href="#edge-${i}" xlink:href="#edge-${i}" startOffset="${f2(S.L / 2)}" text-anchor="middle">${content}</textPath></text>`,
+  };
+}
+
+function freeTextSVG(t) {
+  const F = freeLines(t);
+  const tspans = F.lines.map((line, i) =>
+    `<tspan x="0" y="${f2(-F.h / 2 + F.lh * (i + 0.8))}">${esc(line)}</tspan>`).join('');
+  return `<text transform="translate(${f2(t.x)} ${f2(t.y)}) rotate(${t.rotation})" font-family="'${t.font}'" font-size="${t.size}" font-weight="${t.weight}" fill="${t.color}" letter-spacing="${t.tracking}" text-anchor="middle">${tspans}</text>`;
+}
+
+$('btn-svg').onclick = () => {
+  const { W, H } = state;
+  const defs = [], body = [];
+  body.push(`<rect width="${W}" height="${H}" fill="${state.bg}"/>`);
+  const d = outlineSVGPath(state.shape);
+  if (d) body.push(`<path d="${d}" fill="${state.shape.color}"/>`);
+  state.texts.forEach((t, i) => {
+    if (t.mode === 'edge') { const r = edgeTextSVG(t, i); defs.push(r.def); body.push(r.body); }
+    else body.push(freeTextSVG(t));
+  });
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${defs.join('')}</defs>${body.join('')}</svg>`;
+  download(new Blob([svg], { type: 'image/svg+xml' }), `edge-type-${stamp()}.svg`);
+};
+
+// ═══════════════════════════════════════════════════════════
+// 自動存檔（localStorage，內容很小）
+// ═══════════════════════════════════════════════════════════
+let saveTimer = null;
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({ state, textCounter }));
+      const d = new Date();
+      $('save-status').textContent = `已自動儲存 ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    } catch (err) { $('save-status').textContent = '自動儲存失敗'; }
+  }, 600);
+}
+
+// ═══════════════════════════════════════════════════════════
+// 啟動
+// ═══════════════════════════════════════════════════════════
+(function init() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if (saved && saved.state && saved.state.shape) { state = saved.state; textCounter = saved.textCounter || 100; }
+  } catch (e) {}
+  if (!state) {
+    state = defaultState();
+    state.shape.pts = randomShape();
+  }
+  canvas.width = state.W; canvas.height = state.H;
+  fitView(); syncUI(); render();
+  document.fonts.ready.then(() => { layoutCache.clear(); render(); });
+})();
+</script>
+</body>
+</html>
